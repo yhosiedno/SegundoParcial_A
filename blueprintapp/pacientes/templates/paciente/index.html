@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2>Pacientes</h2>
+<a href="/pacientes/create" class="btn btn-success mb-3">Nuevo Paciente</a>
+
+<table class="table table-bordered">
+    <tr><th>ID</th><th>Nombre</th><th>Teléfono</th><th>Acciones</th></tr>
+    {% for p in pacientes %}
+    <tr>
+        <td>{{ p.id }}</td>
+        <td>{{ p.nombre }}</td>
+        <td>{{ p.telefono }}</td>
+        <td>
+            <a href="/pacientes/edit/{{ p.id }}" class="btn btn-sm btn-warning">Editar</a>
+            <a href="/pacientes/delete/{{ p.id }}" class="btn btn-sm btn-danger">Eliminar</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock %}

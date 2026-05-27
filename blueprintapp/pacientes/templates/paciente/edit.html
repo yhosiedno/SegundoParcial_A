@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Editar Paciente</h2>
+
+<form method="POST">
+    <input class="form-control" value="{{ paciente.nombre }}" name="nombre"><br>
+    <input class="form-control" value="{{ paciente.telefono }}" name="telefono"><br>
+    <button class="btn btn-success">Actualizar</button>
+</form>
+
+{% endblock %}

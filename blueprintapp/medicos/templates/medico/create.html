@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Nuevo Médico</h2>
+
+<form method="POST">
+    <input class="form-control" name="nombre" placeholder="Nombre" required><br>
+    <input class="form-control" name="especialidad" placeholder="Especialidad" required><br>
+    <button class="btn btn-primary">Guardar</button>
+</form>
+
+{% endblock %}

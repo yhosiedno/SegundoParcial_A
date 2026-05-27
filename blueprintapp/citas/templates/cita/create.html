@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Nueva Cita</h2>
+
+<form method="POST">
+
+    <label>Fecha:</label>
+    <input class="form-control" type="date" name="fecha" required><br>
+
+    <label>Hora:</label>
+    <input class="form-control" type="time" name="hora" required><br>
+
+    <label>Médico:</label>
+    <select class="form-control" name="medico_id" required>
+        {% for m in medicos %}
+        <option value="{{ m.id }}">{{ m.nombre }} ({{ m.especialidad }})</option>
+        {% endfor %}
+    </select><br>
+
+    <label>Paciente:</label>
+    <select class="form-control" name="paciente_id" required>
+        {% for p in pacientes %}
+        <option value="{{ p.id }}">{{ p.nombre }}</option>
+        {% endfor %}
+    </select><br>
+
+    <button class="btn btn-warning">Guardar</button>
+</form>
+
+{% endblock %}
